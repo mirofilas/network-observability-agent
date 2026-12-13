@@ -1,0 +1,355 @@
+{
+  "meta": {
+    "timestamp": "20261128-205303",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "mode": "snapshot",
+    "pack": "network_observability_test_pack_v2",
+    "cutoffs": {
+      "06": "2026-11-09T10:35:00"
+    },
+    "max_actions": null,
+    "oracle_windows": [
+      {
+        "scenario_id": "01",
+        "start": "10:00"
+      },
+      {
+        "scenario_id": "02",
+        "start": "10:20"
+      },
+      {
+        "scenario_id": "03",
+        "start": "10:15"
+      },
+      {
+        "scenario_id": "04",
+        "start": "10:25"
+      },
+      {
+        "scenario_id": "05",
+        "start": "10:18"
+      },
+      {
+        "scenario_id": "06",
+        "start": "10:00"
+      },
+      {
+        "scenario_id": "07",
+        "start": "10:12"
+      }
+    ],
+    "agent_runs_dir": "runs\\eval_snapshot_20261128-205303",
+    "claude_version": "2.1.331 (Claude Code)"
+  },
+  "summaries": [
+    {
+      "name": "Rule baseline",
+      "runs": 1,
+      "max_score": 24,
+      "scores": [
+        24
+      ],
+      "score_mean": 24.0,
+      "score_min": 24,
+      "score_max": 24,
+      "per_check_pass_rate": {
+        "01:observed_device": 1.0,
+        "01:problem_type": 1.0,
+        "01:recommended_actions": 1.0,
+        "02:observed_device": 1.0,
+        "02:problem_type": 1.0,
+        "02:recommended_actions": 1.0,
+        "03:observed_device": 1.0,
+        "03:problem_type": 1.0,
+        "03:recommended_actions": 1.0,
+        "04:observed_device": 1.0,
+        "04:problem_type": 1.0,
+        "04:recommended_actions": 1.0,
+        "04:suspected_link_id": 1.0,
+        "05:observed_device": 1.0,
+        "05:problem_type": 1.0,
+        "05:recommended_actions": 1.0,
+        "06:early_warning_on_time": 1.0,
+        "06:observed_device": 1.0,
+        "06:problem_type": 1.0,
+        "06:recommended_actions": 1.0,
+        "06:suspected_link_id": 1.0,
+        "07:observed_device": 1.0,
+        "07:problem_type": 1.0,
+        "07:recommended_actions": 1.0
+      },
+      "scenarios_total": 7,
+      "scenarios_fully_correct": [
+        7
+      ],
+      "action_precision": [
+        1.0
+      ],
+      "normal_scenarios": 1,
+      "false_alarms": [
+        0
+      ],
+      "early_warning": [
+        {
+          "06": {
+            "decision": "2026-11-09T10:35:00",
+            "minutes_before_first_errors": 8.0,
+            "minutes_before_significant_loss": 15.0
+          }
+        }
+      ],
+      "schema_errors": [
+        []
+      ],
+      "failed_runs": 0,
+      "wakes_mean": null,
+      "tool_calls_mean": null,
+      "duration_s_mean": null,
+      "cost_usd_equiv_total": null
+    },
+    {
+      "name": "LLM agent",
+      "runs": 1,
+      "max_score": 24,
+      "scores": [
+        22
+      ],
+      "score_mean": 22.0,
+      "score_min": 22,
+      "score_max": 22,
+      "per_check_pass_rate": {
+        "01:observed_device": 1.0,
+        "01:problem_type": 1.0,
+        "01:recommended_actions": 1.0,
+        "02:observed_device": 1.0,
+        "02:problem_type": 1.0,
+        "02:recommended_actions": 1.0,
+        "03:observed_device": 1.0,
+        "03:problem_type": 1.0,
+        "03:recommended_actions": 1.0,
+        "04:observed_device": 1.0,
+        "04:problem_type": 1.0,
+        "04:recommended_actions": 1.0,
+        "04:suspected_link_id": 1.0,
+        "05:observed_device": 1.0,
+        "05:problem_type": 1.0,
+        "05:recommended_actions": 1.0,
+        "06:early_warning_on_time": 1.0,
+        "06:observed_device": 1.0,
+        "06:problem_type": 1.0,
+        "06:recommended_actions": 1.0,
+        "06:suspected_link_id": 1.0,
+        "07:observed_device": 1.0,
+        "07:problem_type": 0.0,
+        "07:recommended_actions": 0.0
+      },
+      "scenarios_total": 7,
+      "scenarios_fully_correct": [
+        6
+      ],
+      "action_precision": [
+        0.5
+      ],
+      "normal_scenarios": 1,
+      "false_alarms": [
+        0
+      ],
+      "early_warning": [
+        {
+          "06": {
+            "decision": "2026-11-09T10:35:00",
+            "minutes_before_first_errors": 8.0,
+            "minutes_before_significant_loss": 15.0
+          }
+        }
+      ],
+      "schema_errors": [
+        []
+      ],
+      "failed_runs": 0,
+      "wakes_mean": null,
+      "tool_calls_mean": 8.142857142857142,
+      "duration_s_mean": 19.142857142857142,
+      "cost_usd_equiv_total": 0.024
+    }
+  ],
+  "predictions": {
+    "Rule baseline": [
+      [
+        {
+          "scenario_id": "01",
+          "problem_type": "normal",
+          "observed_device": null,
+          "suspected_link_id": null,
+          "recommended_actions": [],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "02",
+          "problem_type": "latency_degradation",
+          "observed_device": "access-sw1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_latency_path",
+            "check_link_utilization"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "03",
+          "problem_type": "packet_loss_with_interface_errors",
+          "observed_device": "core-r1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_interface_errors",
+            "check_physical_link"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "04",
+          "problem_type": "link_congestion",
+          "observed_device": "access-sw1",
+          "suspected_link_id": "link-core-access",
+          "recommended_actions": [
+            "inspect_interface_utilization",
+            "inspect_traffic_sources"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "05",
+          "problem_type": "server_overload_and_service_outage",
+          "observed_device": "srv-app1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_server_cpu",
+            "check_application_service"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "06",
+          "problem_type": "optical_signal_degradation",
+          "observed_device": "core-r1",
+          "suspected_link_id": "link-core-access",
+          "recommended_actions": [
+            "inspect_optical_module",
+            "inspect_fiber_path"
+          ],
+          "decision_timestamp": "2026-11-09T10:35:00",
+          "observed_until": "2026-11-09T10:35:00"
+        },
+        {
+          "scenario_id": "07",
+          "problem_type": "intermittent_flapping",
+          "observed_device": "access-sw1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_interface_stability",
+            "check_port_and_power"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        }
+      ]
+    ],
+    "LLM agent": [
+      [
+        {
+          "scenario_id": "01",
+          "problem_type": "normal",
+          "observed_device": null,
+          "suspected_link_id": null,
+          "recommended_actions": [],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "02",
+          "problem_type": "latency_degradation",
+          "observed_device": "access-sw1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_latency_path",
+            "inspect_interface_errors",
+            "check_physical_link"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "03",
+          "problem_type": "packet_loss_with_interface_errors",
+          "observed_device": "core-r1",
+          "suspected_link_id": "link-core-access",
+          "recommended_actions": [
+            "inspect_interface_errors",
+            "check_physical_link",
+            "inspect_interface_stability"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "04",
+          "problem_type": "link_congestion",
+          "observed_device": "access-sw1",
+          "suspected_link_id": "link-core-access",
+          "recommended_actions": [
+            "check_link_utilization",
+            "inspect_interface_utilization",
+            "inspect_traffic_sources"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "05",
+          "problem_type": "server_overload_and_service_outage",
+          "observed_device": "srv-app1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_server_cpu",
+            "check_application_service",
+            "inspect_traffic_sources"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        },
+        {
+          "scenario_id": "06",
+          "problem_type": "optical_signal_degradation",
+          "observed_device": "core-r1",
+          "suspected_link_id": "link-core-access",
+          "recommended_actions": [
+            "inspect_optical_module",
+            "inspect_fiber_path",
+            "check_port_and_power"
+          ],
+          "decision_timestamp": "2026-11-09T10:35:00",
+          "observed_until": "2026-11-09T10:35:00"
+        },
+        {
+          "scenario_id": "07",
+          "problem_type": "packet_loss_with_interface_errors",
+          "observed_device": "access-sw1",
+          "suspected_link_id": null,
+          "recommended_actions": [
+            "inspect_interface_errors",
+            "check_physical_link",
+            "inspect_optical_module"
+          ],
+          "decision_timestamp": "2026-11-09T10:59:00",
+          "observed_until": "2026-11-09T10:59:00"
+        }
+      ]
+    ]
+  }
+}

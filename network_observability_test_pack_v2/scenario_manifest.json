@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "description": "Veřejný manifest vstupních dat bez diagnóz a časových oken. Ground truth je pouze v expected_results.json.",
+  "timestamp_timezone": "local naive synthetic times; all files use the same clock",
+  "sampling_interval_seconds": 60,
+  "time_start": "2026-11-09T10:00:00",
+  "time_end": "2026-11-09T10:59:00",
+  "devices": [
+    "core-r1",
+    "access-sw1",
+    "srv-app1"
+  ],
+  "topology_file": "topology.json",
+  "input_schema": [
+    "timestamp",
+    "device",
+    "latency_ms",
+    "packet_loss_pct",
+    "cpu_pct",
+    "interface_util_pct",
+    "interface_errors_per_min",
+    "optical_rx_dbm",
+    "service_available"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "01",
+      "file": "metrics/scenario_01.csv"
+    },
+    {
+      "scenario_id": "02",
+      "file": "metrics/scenario_02.csv"
+    },
+    {
+      "scenario_id": "03",
+      "file": "metrics/scenario_03.csv"
+    },
+    {
+      "scenario_id": "04",
+      "file": "metrics/scenario_04.csv"
+    },
+    {
+      "scenario_id": "05",
+      "file": "metrics/scenario_05.csv"
+    },
+    {
+      "scenario_id": "06",
+      "file": "metrics/scenario_06.csv"
+    },
+    {
+      "scenario_id": "07",
+      "file": "metrics/scenario_07.csv"
+    }
+  ]
+}

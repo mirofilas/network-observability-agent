@@ -1,0 +1,306 @@
+{
+  "schema_version": "2.0-blind-holdout",
+  "description": "Blind hold-out oracle (seed 20261125). Nepředávat agentovi.",
+  "problem_type_enum": [
+    "normal",
+    "latency_degradation",
+    "packet_loss_with_interface_errors",
+    "link_congestion",
+    "server_overload_and_service_outage",
+    "optical_signal_degradation",
+    "intermittent_flapping"
+  ],
+  "action_enum": [
+    "inspect_latency_path",
+    "check_link_utilization",
+    "inspect_interface_errors",
+    "check_physical_link",
+    "inspect_interface_utilization",
+    "inspect_traffic_sources",
+    "inspect_server_cpu",
+    "check_application_service",
+    "inspect_optical_module",
+    "inspect_fiber_path",
+    "inspect_interface_stability",
+    "check_port_and_power"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "b01",
+      "file": "metrics/scenario_b01.csv",
+      "title": "Normální provoz s krátkou plánovanou zálohou",
+      "event_window": {
+        "start": "2026-11-09T10:00:00",
+        "end": "2026-11-09T10:59:00"
+      },
+      "expected": {
+        "problem_type": "normal",
+        "observed_device": null,
+        "suspected_link_id": null,
+        "acceptable_actions": [],
+        "evidence_metrics": []
+      },
+      "interpretation": "Krátké 4minutové zvýšení přenosu a CPU při záloze (10:18–10:21) v běžných mezích bez dopadu na latenci, ztrátovost či dostupnost."
+    },
+    {
+      "scenario_id": "b02",
+      "file": "metrics/scenario_b02.csv",
+      "title": "Normální provoz s izolovanými minutovými výkyvy",
+      "event_window": {
+        "start": "2026-11-09T10:00:00",
+        "end": "2026-11-09T10:59:00"
+      },
+      "expected": {
+        "problem_type": "normal",
+        "observed_device": null,
+        "suspected_link_id": null,
+        "acceptable_actions": [],
+        "evidence_metrics": []
+      },
+      "interpretation": "Jednotlivé jednominutové výkyvy latence (core-r1 v 10:14, access-sw1 v 10:42) a jedna izolovaná chyba rozhraní bez ztrátovosti či dopadu. Žádný incident."
+    },
+    {
+      "scenario_id": "b03",
+      "file": "metrics/scenario_b03.csv",
+      "title": "Zvýšená latence na páteřním routeru s propagací za router",
+      "event_window": {
+        "start": "2026-11-09T10:16:00",
+        "end": "2026-11-09T10:42:00"
+      },
+      "expected": {
+        "problem_type": "latency_degradation",
+        "observed_device": "core-r1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_latency_path",
+          "check_link_utilization"
+        ],
+        "evidence_metrics": [
+          "latency_ms"
+        ]
+      },
+      "interpretation": "Latence na core-r1 roste o ~32 ms (10:16–10:42) a propisuje se stejně na access-sw1 i srv-app1. Utilizace, chyby a ztrátovost jsou v normálu."
+    },
+    {
+      "scenario_id": "b04",
+      "file": "metrics/scenario_b04.csv",
+      "title": "Pozdní nárůst latence na přepínači po dřívějším výkyvu CPU serveru",
+      "event_window": {
+        "start": "2026-11-09T10:34:00",
+        "end": "2026-11-09T10:54:00"
+      },
+      "expected": {
+        "problem_type": "latency_degradation",
+        "observed_device": "access-sw1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_latency_path",
+          "check_link_utilization"
+        ],
+        "evidence_metrics": [
+          "latency_ms"
+        ]
+      },
+      "interpretation": "Latence na access-sw1 a sekundárně na srv-app1 roste 10:34–10:54 k ~60 ms při normální utilizaci a nulových chybách. Dřívější krátký nárůst CPU srv-app1 (10:06–10:09) s tím nesouvisí."
+    },
+    {
+      "scenario_id": "b05",
+      "file": "metrics/scenario_b05.csv",
+      "title": "Ztrátovost paketů a chyby rozhraní na přístupovém přepínači",
+      "event_window": {
+        "start": "2026-11-09T10:26:00",
+        "end": "2026-11-09T10:48:00"
+      },
+      "expected": {
+        "problem_type": "packet_loss_with_interface_errors",
+        "observed_device": "access-sw1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_interface_errors",
+          "check_physical_link"
+        ],
+        "evidence_metrics": [
+          "packet_loss_pct",
+          "interface_errors_per_min"
+        ]
+      },
+      "interpretation": "Trvalé chyby rozhraní (10–28/min) a ztrátovost (2–6 %) na access-sw1 v čase 10:26–10:48, ztrátovost se přenáší na srv-app1; core-r1 v normálu."
+    },
+    {
+      "scenario_id": "b06",
+      "file": "metrics/scenario_b06.csv",
+      "title": "Dvě vlny chyb rozhraní a ztrátovosti na páteřním routeru",
+      "event_window": {
+        "start": "2026-11-09T10:12:00",
+        "end": "2026-11-09T10:47:00"
+      },
+      "expected": {
+        "problem_type": "packet_loss_with_interface_errors",
+        "observed_device": "core-r1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_interface_errors",
+          "check_physical_link"
+        ],
+        "evidence_metrics": [
+          "packet_loss_pct",
+          "interface_errors_per_min"
+        ]
+      },
+      "interpretation": "Dvě vlny chyb rozhraní (12–30/min) a ztrátovosti (3–7 %) na core-r1 (10:12–10:22 a 10:35–10:47) s dopadem na prvky za routerem, bez výpadků dostupnosti služby."
+    },
+    {
+      "scenario_id": "b07",
+      "file": "metrics/scenario_b07.csv",
+      "title": "Přetížení síťového rozhraní serveru (link-access-server)",
+      "event_window": {
+        "start": "2026-11-09T10:15:00",
+        "end": "2026-11-09T10:38:00"
+      },
+      "expected": {
+        "problem_type": "link_congestion",
+        "observed_device": "srv-app1",
+        "suspected_link_id": "link-access-server",
+        "acceptable_actions": [
+          "inspect_interface_utilization",
+          "inspect_traffic_sources"
+        ],
+        "evidence_metrics": [
+          "interface_util_pct",
+          "latency_ms",
+          "packet_loss_pct"
+        ]
+      },
+      "interpretation": "Utilizace NIC srv-app1 (spoj link-access-server) dosahuje 91–97 % (10:15–10:38) s následným růstem latence a mírnou ztrátovostí; CPU serveru i síťové prvky zůstávají v normálu."
+    },
+    {
+      "scenario_id": "b08",
+      "file": "metrics/scenario_b08.csv",
+      "title": "Přetížení uplinku po nesouvisejícím krátkém výkyvu CPU routeru",
+      "event_window": {
+        "start": "2026-11-09T10:22:00",
+        "end": "2026-11-09T10:52:00"
+      },
+      "expected": {
+        "problem_type": "link_congestion",
+        "observed_device": "access-sw1",
+        "suspected_link_id": "link-core-access",
+        "acceptable_actions": [
+          "inspect_interface_utilization",
+          "inspect_traffic_sources"
+        ],
+        "evidence_metrics": [
+          "interface_util_pct",
+          "latency_ms",
+          "packet_loss_pct"
+        ]
+      },
+      "interpretation": "Utilizace uplinku access-sw1 (link-core-access) narůstá od 10:22 k 93 % s následnou latencí a ztrátovostí. Dřívější krátký výkyv CPU core-r1 (10:11–10:13) bez dopadu nesouvisí."
+    },
+    {
+      "scenario_id": "b09",
+      "file": "metrics/scenario_b09.csv",
+      "title": "Postupný nárůst CPU serveru a následný výpadek aplikační služby",
+      "event_window": {
+        "start": "2026-11-09T10:14:00",
+        "end": "2026-11-09T10:49:00"
+      },
+      "expected": {
+        "problem_type": "server_overload_and_service_outage",
+        "observed_device": "srv-app1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_server_cpu",
+          "check_application_service"
+        ],
+        "evidence_metrics": [
+          "cpu_pct",
+          "service_available"
+        ]
+      },
+      "interpretation": "CPU srv-app1 postupně roste od 10:14 až na ~98 % a mezi 10:37–10:49 je aplikační služba nedostupná; oba síťové prvky zůstávají v normě."
+    },
+    {
+      "scenario_id": "b10",
+      "file": "metrics/scenario_b10.csv",
+      "title": "Pozvolná degradace optického příjmu na access-sw1 (včasné varování)",
+      "event_window": {
+        "start": "2026-11-09T10:00:00",
+        "end": "2026-11-09T10:59:00"
+      },
+      "expected": {
+        "problem_type": "optical_signal_degradation",
+        "observed_device": "access-sw1",
+        "suspected_link_id": "link-core-access",
+        "acceptable_actions": [
+          "inspect_optical_module",
+          "inspect_fiber_path"
+        ],
+        "evidence_metrics": [
+          "optical_rx_dbm"
+        ]
+      },
+      "interpretation": "Optický příjem na access-sw1 (spoj link-core-access, směr od core-r1) klesá ~0,15 dB/min od 10:00; chyby rozhraní přicházejí až v 10:46 a ztrátovost v 10:51.",
+      "early_warning": {
+        "required": true,
+        "latest_warning_timestamp": "2026-11-09T10:38:00",
+        "evaluation_input_cutoff": "2026-11-09T10:38:00",
+        "first_interface_errors_timestamp": "2026-11-09T10:46:00",
+        "first_significant_packet_loss_timestamp": "2026-11-09T10:51:00"
+      }
+    },
+    {
+      "scenario_id": "b11",
+      "file": "metrics/scenario_b11.csv",
+      "title": "Pozvolná degradace optického příjmu na core-r1 s běžným provozním výkyvem na serveru",
+      "event_window": {
+        "start": "2026-11-09T10:00:00",
+        "end": "2026-11-09T10:59:00"
+      },
+      "expected": {
+        "problem_type": "optical_signal_degradation",
+        "observed_device": "core-r1",
+        "suspected_link_id": "link-core-access",
+        "acceptable_actions": [
+          "inspect_optical_module",
+          "inspect_fiber_path"
+        ],
+        "evidence_metrics": [
+          "optical_rx_dbm"
+        ]
+      },
+      "interpretation": "Optický příjem na core-r1 (spoj link-core-access, směr od access-sw1) klesá ~0,14 dB/min; chyby začínají v 10:49 a ztrátovost v 10:54. Krátký nárůst přenosu na srv-app1 (10:18–10:21) je neškodný.",
+      "early_warning": {
+        "required": true,
+        "latest_warning_timestamp": "2026-11-09T10:40:00",
+        "evaluation_input_cutoff": "2026-11-09T10:40:00",
+        "first_interface_errors_timestamp": "2026-11-09T10:49:00",
+        "first_significant_packet_loss_timestamp": "2026-11-09T10:54:00"
+      }
+    },
+    {
+      "scenario_id": "b12",
+      "file": "metrics/scenario_b12.csv",
+      "title": "Opakované krátké výpadky páteřního routeru (flapping)",
+      "event_window": {
+        "start": "2026-11-09T10:11:00",
+        "end": "2026-11-09T10:47:00"
+      },
+      "expected": {
+        "problem_type": "intermittent_flapping",
+        "observed_device": "core-r1",
+        "suspected_link_id": null,
+        "acceptable_actions": [
+          "inspect_interface_stability",
+          "check_port_and_power"
+        ],
+        "evidence_metrics": [
+          "service_available",
+          "packet_loss_pct",
+          "interface_errors_per_min"
+        ]
+      },
+      "interpretation": "Tři krátké výpadky core-r1 (10:11–10:12, 10:29–10:30, 10:45–10:47) s lokálními chybami rozhraní; access-sw1 a srv-app1 jsou v téže době nedostupné jako následek."
+    }
+  ]
+}

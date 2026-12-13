@@ -1,0 +1,26 @@
+[project]
+name = "netobs"
+version = "0.1.0"
+description = "Prototyp inteligentního agenta pro síťovou observabilitu"
+requires-python = ">=3.12"
+# Data + analytics use only the standard library (numpy is blocked on the dev machine).
+dependencies = ["mcp>=2.3,<3", "jsonschema>=4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+# Only netobs/ is the importable package; eval/, holdout/ and results/ sit beside it
+# and would otherwise make setuptools' flat-layout discovery fail.
+[tool.setuptools]
+packages = ["netobs"]
+
+[tool.setuptools.package-data]
+netobs = ["prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

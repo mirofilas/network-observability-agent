@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0",
+  "description": "Blind hold-out pack (seed 20261125). Bez diagnóz.",
+  "timestamp_timezone": "local naive synthetic times; all files use the same clock",
+  "sampling_interval_seconds": 60,
+  "time_start": "2026-11-09T10:00:00",
+  "time_end": "2026-11-09T10:59:00",
+  "devices": [
+    "core-r1",
+    "access-sw1",
+    "srv-app1"
+  ],
+  "topology_file": "topology.json",
+  "input_schema": [
+    "timestamp",
+    "device",
+    "latency_ms",
+    "packet_loss_pct",
+    "cpu_pct",
+    "interface_util_pct",
+    "interface_errors_per_min",
+    "optical_rx_dbm",
+    "service_available"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "b01",
+      "file": "metrics/scenario_b01.csv"
+    },
+    {
+      "scenario_id": "b02",
+      "file": "metrics/scenario_b02.csv"
+    },
+    {
+      "scenario_id": "b03",
+      "file": "metrics/scenario_b03.csv"
+    },
+    {
+      "scenario_id": "b04",
+      "file": "metrics/scenario_b04.csv"
+    },
+    {
+      "scenario_id": "b05",
+      "file": "metrics/scenario_b05.csv"
+    },
+    {
+      "scenario_id": "b06",
+      "file": "metrics/scenario_b06.csv"
+    },
+    {
+      "scenario_id": "b07",
+      "file": "metrics/scenario_b07.csv"
+    },
+    {
+      "scenario_id": "b08",
+      "file": "metrics/scenario_b08.csv"
+    },
+    {
+      "scenario_id": "b09",
+      "file": "metrics/scenario_b09.csv"
+    },
+    {
+      "scenario_id": "b10",
+      "file": "metrics/scenario_b10.csv"
+    },
+    {
+      "scenario_id": "b11",
+      "file": "metrics/scenario_b11.csv"
+    },
+    {
+      "scenario_id": "b12",
+      "file": "metrics/scenario_b12.csv"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "description": "Minimální logická topologie pro 7 testovacích scénářů. Nejde o produkční síť.",
+  "devices": [
+    {
+      "id": "core-r1",
+      "role": "core_router"
+    },
+    {
+      "id": "access-sw1",
+      "role": "access_switch"
+    },
+    {
+      "id": "srv-app1",
+      "role": "application_server"
+    }
+  ],
+  "links": [
+    {
+      "id": "link-core-access",
+      "source": "core-r1",
+      "target": "access-sw1",
+      "medium": "fiber",
+      "monitored_interface": {
+        "device": "access-sw1",
+        "metric": "interface_util_pct",
+        "role": "uplink"
+      },
+      "optical_rx_observations": [
+        {
+          "device": "core-r1",
+          "metric": "optical_rx_dbm",
+          "direction": "receives_from_access-sw1"
+        },
+        {
+          "device": "access-sw1",
+          "metric": "optical_rx_dbm",
+          "direction": "receives_from_core-r1"
+        }
+      ]
+    },
+    {
+      "id": "link-access-server",
+      "source": "access-sw1",
+      "target": "srv-app1",
+      "medium": "ethernet",
+      "monitored_interface": {
+        "device": "srv-app1",
+        "metric": "interface_util_pct",
+        "role": "server_nic"
+      }
+    }
+  ],
+  "measurement_notes": [
+    "V CSV jsou metriky agregované po zařízení; vazbu na sledované rozhraní vymezuje tento soubor.",
+    "latency_ms a packet_loss_pct jsou hodnoty naměřené vůči danému zařízení/službě.",
+    "service_available je modelový stav dosažitelnosti prvku či aplikační služby.",
+    "Pokles optical_rx_dbm na core-r1 lokalizuje pozorování na přijímací straně link-core-access, nikoliv prokázanou vadu core-r1."
+  ]
+}

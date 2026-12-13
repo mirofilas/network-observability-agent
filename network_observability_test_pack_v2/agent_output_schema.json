@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Network observability agent results (one prediction per scenario)",
+  "type": "object",
+  "required": [
+    "predictions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "predictions": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "problem_type",
+          "observed_device",
+          "suspected_link_id",
+          "recommended_actions",
+          "decision_timestamp",
+          "observed_until"
+        ],
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "enum": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07"
+            ]
+          },
+          "problem_type": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "latency_degradation",
+              "packet_loss_with_interface_errors",
+              "link_congestion",
+              "server_overload_and_service_outage",
+              "optical_signal_degradation",
+              "intermittent_flapping"
+            ]
+          },
+          "observed_device": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "core-r1",
+              "access-sw1",
+              "srv-app1"
+            ]
+          },
+          "suspected_link_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              null,
+              "link-core-access",
+              "link-access-server"
+            ]
+          },
+          "recommended_actions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "inspect_latency_path",
+                "check_link_utilization",
+                "inspect_interface_errors",
+                "check_physical_link",
+                "inspect_interface_utilization",
+                "inspect_traffic_sources",
+                "inspect_server_cpu",
+                "check_application_service",
+                "inspect_optical_module",
+                "inspect_fiber_path",
+                "inspect_interface_stability",
+                "check_port_and_power"
+              ]
+            }
+          },
+          "decision_timestamp": {
+            "type": "string",
+            "description": "Syntetický lokální čas bez časové zóny, stejný formát jako vstupní CSV",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+          },
+          "observed_until": {
+            "type": "string",
+            "description": "Syntetický lokální čas bez časové zóny, stejný formát jako vstupní CSV",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+          }
+        }
+      }
+    }
+  }
+}
