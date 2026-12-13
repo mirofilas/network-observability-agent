@@ -2,6 +2,17 @@
 
 A school project prototype: an LLM agent that diagnoses network problems from metric time series.
 
+**Demo video:** https://youtu.be/zqmp5Y8bcpA
+
+## Team
+
+- Vojtěch Vlček
+- Miroslav Filas
+- Boris Smolinský
+- Tomáš Lunga
+
+## Contents
+
 | Path | Contents |
 |---|---|
 | [network_observability_test_pack_v2/](network_observability_test_pack_v2/) | Test pack: 7 scenarios, topology, oracle, official scorer |
