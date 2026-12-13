@@ -1,0 +1,10 @@
+Inteligentní agent pro síťovou observabilitu
+
+Demo video: https://youtu.be/zqmp5Y8bcpA
+GitHub: https://github.com/mirofilas/network-observability-agent
+
+Řešitelé:
+- Vojtěch Vlček
+- Miroslav Filas
+- Boris Smolinský
+- Tomáš Lunga
